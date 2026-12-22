@@ -125,6 +125,8 @@ To regenerate the fixtures: `python scripts/make_fixtures.py` (seeded, same outp
 
 The shape comes from assistants that answer the same kinds of questions all day against a long, stable set of instructions and reference notes. The question "is caching, batch or a smaller model the right lever for this job" comes up for each such workload, and it is cheaper to answer from recorded usage than from a month of invoices. No data, prompts or usage from any real system is in this repo.
 
+[A real case: why 78% of one task's Claude calls skipped the prompt cache.](https://executionleader.com/prompt-cache-not-marked/?utm_source=github)
+
 ## Limitations
 
 What is mocked or never run:
