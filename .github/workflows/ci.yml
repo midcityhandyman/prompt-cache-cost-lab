@@ -16,4 +16,5 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - name: Offline demo matches the committed output
+        shell: bash
         run: python demo/run_demo.py | diff --strip-trailing-cr - demo/output.txt

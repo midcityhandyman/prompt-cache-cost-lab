@@ -50,7 +50,10 @@ class Transport(Protocol):
 def load_prompts(path: str | Path) -> PromptSet:
     with open(path, encoding="utf-8") as handle:
         raw = json.load(handle)
-    return PromptSet(system=raw["system"], questions=list(raw["questions"]))
+    try:
+        return PromptSet(system=raw["system"], questions=list(raw["questions"]))
+    except (KeyError, TypeError) as problem:
+        raise ReplayError(f'prompt file {path} needs "system" and "questions": {problem!r}') from None
 
 
 def load_env_file(path: str | Path = ".env") -> None:
